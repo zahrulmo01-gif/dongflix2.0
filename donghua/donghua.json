@@ -1,5 +1,24 @@
 [
   {
+    "title": "The Great Ruler 3D",
+    "slug": "the-great-ruler-3d",
+    "link": "https://anichin.moe/the-great-ruler-3d/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203661/donghua_covers/the-great-ruler-3d.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 103",
+    "released": "Tanggal -",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Romance"
+    ],
+    "synopsis": "Di dunia yang luas tak terbatas, di mana sepuluh ribu suku berada, dan para pahlawan besar serta para penguasa dari dunia bawah berkumpul, untuk mengejar jalan menuju Penguasa Agung.",
+    "latest-episode": "103",
+    "updated_at": "2026-12-11T03:31:01.879Z"
+  },
+  {
     "title": "Spare Me, Great Lord! Season 3",
     "slug": "spare-me-great-lord-season-3",
     "link": "https://anichin.moe/spare-me-great-lord-season-3/",
@@ -555,25 +574,6 @@
     "synopsis": "Kisah sampingan The Great Ruler dan serial donghua pendek spin-off yang diadaptasi dari tiga karya Tian Can Tu Dou, yaitu The Great Ruler 《大主宰》, Dragon Prince Yuan 《元尊》,  dan Absolute Resonance 《万相之王》.",
     "latest-episode": "39",
     "updated_at": "2026-12-04T04:30:59.502Z"
-  },
-  {
-    "title": "The Great Ruler 3D",
-    "slug": "the-great-ruler-3d",
-    "link": "https://anichin.moe/the-great-ruler-3d/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203661/donghua_covers/the-great-ruler-3d.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 102",
-    "released": "Tanggal -",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Romance"
-    ],
-    "synopsis": "Di dunia yang luas tak terbatas, di mana sepuluh ribu suku berada, dan para pahlawan besar serta para penguasa dari dunia bawah berkumpul, untuk mengejar jalan menuju Penguasa Agung.",
-    "latest-episode": "102",
-    "updated_at": "2026-12-04T04:00:56.736Z"
   },
   {
     "title": "Ancient God Sovereign",
