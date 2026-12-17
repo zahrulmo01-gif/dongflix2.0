@@ -1,5 +1,23 @@
 [
   {
+    "title": "Jade Dynasty",
+    "slug": "jade-dynasty",
+    "link": "https://anichin.moe/jade-dynasty/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203660/donghua_covers/jade-dynasty.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 98",
+    "released": "Tanggal  Aug 02, 2022",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "synopsis": "Zhang Xiaofan, yang menjadi yatim piatu dalam semalam, diterima sebagai murid Sekte Qingyun. Setelah lima tahun berkultivasi dengan keras, ia unggul dalam Turnamen Tujuh Meridian dari murid lainnya dan dikirim ke Gunung Kongsang untuk memata-matai pergerakan Sekte Setan. Selama perjalanan, dia dan sesama muridnya Lu Xueqi menghadapi bahaya dan menyelamatkan serta berteman dengan pembudidaya iblis Biyao.Namun, bahaya baru menunggunya di masa depan.Season 3: “Dewa Binatang bangkit, membanjiri dunia dengan darah. Dao Xuan maju menghadapi kekacauan, sementara kekuatan antara golongan benar dan sesat mengalami perubahan besar. Gui Li dan Xue Qi kembali berdiri di persimpangan takdir. Dalam bayang-bayang kehancuran, hati manusia dan artefak suci bersama-sama menghadapi jurang kehancuran…”",
+    "latest-episode": "98",
+    "updated_at": "2026-12-17T12:00:58.877Z"
+  },
+  {
     "title": "Warriors Brisk in Snow",
     "slug": "warriors-brisk-in-snow",
     "link": "https://anichin.co/donghua/warriors-brisk-in-snow/",
@@ -514,24 +532,6 @@
     "synopsis": "SINOPSIS SPARE ME, GREAT LORD! SEASON 3Raja Iblis Agung Lü Shu kembali dari reruntuhan Qingzhou dan pergi ke ibu kota untuk melaporkan tugas-tugasnya. Petualangan luar negeri baru menantinya.Bersama dengan organisasi Tianluo Diwang, Lü Shu melakukan perjalanan ke Thailand dan Jepang untuk memulai perjalanan kultivasi baru.",
     "latest-episode": "16",
     "updated_at": "2026-12-11T03:30:55.704Z"
-  },
-  {
-    "title": "Jade Dynasty",
-    "slug": "jade-dynasty",
-    "link": "https://anichin.moe/jade-dynasty/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203660/donghua_covers/jade-dynasty.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 97",
-    "released": "Tanggal  Aug 02, 2022",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ],
-    "synopsis": "Zhang Xiaofan, yang menjadi yatim piatu dalam semalam, diterima sebagai murid Sekte Qingyun. Setelah lima tahun berkultivasi dengan keras, ia unggul dalam Turnamen Tujuh Meridian dari murid lainnya dan dikirim ke Gunung Kongsang untuk memata-matai pergerakan Sekte Setan. Selama perjalanan, dia dan sesama muridnya Lu Xueqi menghadapi bahaya dan menyelamatkan serta berteman dengan pembudidaya iblis Biyao.Namun, bahaya baru menunggunya di masa depan.Season 3: “Dewa Binatang bangkit, membanjiri dunia dengan darah. Dao Xuan maju menghadapi kekacauan, sementara kekuatan antara golongan benar dan sesat mengalami perubahan besar. Gui Li dan Xue Qi kembali berdiri di persimpangan takdir. Dalam bayang-bayang kehancuran, hati manusia dan artefak suci bersama-sama menghadapi jurang kehancuran…”",
-    "latest-episode": "97",
-    "updated_at": "2026-12-10T11:31:02.121Z"
   },
   {
     "title": "Supreme Above The Sky",
