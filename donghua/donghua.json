@@ -1,5 +1,22 @@
 [
   {
+    "title": "Against the Gods",
+    "slug": "against-the-gods",
+    "link": "https://anichin.moe/against-the-gods/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203666/donghua_covers/against-the-gods.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 68",
+    "released": "Tanggal  Sep 23, 2023",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "synopsis": "Against the Gods – Memegang Mutiara Racun Surgawi, mewarisi darah dewa jahat, dan mengembangkan kekuatan untuk menentang surga. Akankah generasi dewa jahat mendominasi dunia?Season 2 (Nian Fan) tayang pada 16 april 2026",
+    "latest-episode": "68",
+    "updated_at": "2026-12-17T03:00:56.051Z"
+  },
+  {
     "title": "Shrouding the Heavens",
     "slug": "shrouding-the-heavens",
     "link": "https://anichin.moe/shrouding-the-heavens/",
@@ -499,23 +516,6 @@
     "synopsis": "Oriental Martial Academy – 东大高武学院Qin Yu, seorang yatim piatu, diterima secara khusus di akademi kultivasi terkemuka, Akademi Bela Diri Dongda.Di balik ketenangan kota, ancaman iblis diam-diam mulai mendekat. Qin Yu bertekad untuk memimpin rekan-rekan sesama murid dalam melawan serbuan iblis tersebut.",
     "latest-episode": "22",
     "updated_at": "2026-12-10T08:30:50.815Z"
-  },
-  {
-    "title": "Against the Gods",
-    "slug": "against-the-gods",
-    "link": "https://anichin.moe/against-the-gods/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203666/donghua_covers/against-the-gods.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 67",
-    "released": "Tanggal  Sep 23, 2023",
-    "genres": [
-      "Action",
-      "Fantasy"
-    ],
-    "synopsis": "Against the Gods – Memegang Mutiara Racun Surgawi, mewarisi darah dewa jahat, dan mengembangkan kekuatan untuk menentang surga. Akankah generasi dewa jahat mendominasi dunia?Season 2 (Nian Fan) tayang pada 16 april 2026",
-    "latest-episode": "67",
-    "updated_at": "2026-12-10T05:31:01.068Z"
   },
   {
     "title": "Supreme Above The Sky",
