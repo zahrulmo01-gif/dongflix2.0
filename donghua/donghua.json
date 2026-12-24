@@ -1,5 +1,23 @@
 [
   {
+    "title": "The Guardian of Daxia",
+    "slug": "the-guardian-of-daxia",
+    "link": "https://anichin.moe/the-guardian-of-daxia/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203670/donghua_covers/the-guardian-of-daxia.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 28",
+    "released": "Tanggal  Sep 30, 2026",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "synopsis": "The Guardian of Daxia [大夏守墓人]Sepuluh tahun yang lalu, setelah tiga hari berturut-turut terjadi bulan darah, hantu, dewa, mata heterokromatik, dan kisah-kisah aneh datang bertubi-tubi.Misteri dan teka-teki menyelimuti dunia manusia. Teror dan keputusasaan berkeliaran di bumi.Sebagai manusia, haruskah kita berlutut dalam ketundukan, menangis tersedu-sedu, atau menghunus pedang kita?Ini adalah era baru, dan era ini—milik hal-hal yang luar biasa! Membuka pintu menuju hal-hal yang luar biasa, Su Bai menemukan dunia baru…",
+    "latest-episode": "28",
+    "updated_at": "2026-12-24T05:01:05.567Z",
+    "banner": "https://image.tmdb.org/t/p/original/fImqNRUlwVCxnLxlGoNmOdglSUe.jpg"
+  },
+  {
     "title": "Surviving The Apocalypse",
     "slug": "surviving-the-apocalypse",
     "link": "https://anichin.co/donghua/surviving-the-apocalypse/",
@@ -111,24 +129,6 @@
     "latest-episode": "5",
     "updated_at": "2026-12-23T12:19:17.686Z",
     "banner": "https://image.tmdb.org/t/p/original/4fZU4OJM9WThYgE8PaG1AnywzvO.jpg"
-  },
-  {
-    "title": "The Guardian of Daxia",
-    "slug": "the-guardian-of-daxia",
-    "link": "https://anichin.moe/the-guardian-of-daxia/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203670/donghua_covers/the-guardian-of-daxia.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 27",
-    "released": "Tanggal  Sep 30, 2026",
-    "genres": [
-      "Action",
-      "Fantasy"
-    ],
-    "synopsis": "The Guardian of Daxia [大夏守墓人]Sepuluh tahun yang lalu, setelah tiga hari berturut-turut terjadi bulan darah, hantu, dewa, mata heterokromatik, dan kisah-kisah aneh datang bertubi-tubi.Misteri dan teka-teki menyelimuti dunia manusia. Teror dan keputusasaan berkeliaran di bumi.Sebagai manusia, haruskah kita berlutut dalam ketundukan, menangis tersedu-sedu, atau menghunus pedang kita?Ini adalah era baru, dan era ini—milik hal-hal yang luar biasa! Membuka pintu menuju hal-hal yang luar biasa, Su Bai menemukan dunia baru…",
-    "latest-episode": "27",
-    "updated_at": "2026-12-23T05:16:59.788Z",
-    "banner": "https://image.tmdb.org/t/p/original/fImqNRUlwVCxnLxlGoNmOdglSUe.jpg"
   },
   {
     "title": "God of War Alliance",
