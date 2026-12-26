@@ -4,15 +4,14 @@ import * as cheerio from 'cheerio';
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import {
+  MIRROR_DOMAINS,
+  parseEpisodeNumber,
+  parseSeasonNumber,
+  formatMasterEpisode
+} from './episode-utils.js';
 
 puppeteer.use(StealthPlugin());
-
-const MIRROR_DOMAINS = [
-  'https://anichin.co',
-  'https://anichin.moe',
-  'https://anichin.my',
-  'https://anichin.site'
-];
 
 let ACTIVE_BASE_URL = MIRROR_DOMAINS[0];
 
@@ -44,12 +43,6 @@ function sanitizeTitle(rawTitle) {
     return str.slice(0, half).trim();
   }
   return str;
-}
-
-function parseEpisodeNumber(epString) {
-  if (!epString || epString === 'null' || epString === null) return 0;
-  const match = String(epString).match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : 0;
 }
 
 function gitPushCheckpoint(commitMsg) {
@@ -324,9 +317,16 @@ async function main() {
       if (card.cover && !item.cover) item.cover = card.cover;
       if (card.type === 'Movie') item.type = 'Movie';
 
-      const safeEp = card.epRaw !== '1' ? card.epRaw : (item['latest-episode'] || '1');
-      item['latest-episode'] = safeEp;
-      item.episode = `Ep ${safeEp}`;
+      const existingLatest = String(item['latest-episode'] || '');
+      const existingSeason = parseSeasonNumber(existingLatest);
+      const hasSeasonPrefix = /^\s*s\d+\b/i.test(existingLatest);
+      const rawEp = card.epRaw !== '1' ? card.epRaw : (existingLatest || '1');
+      const labeledEp = (hasSeasonPrefix && existingSeason > 1 && !/^\s*s\d+\b/i.test(rawEp))
+        ? `S${existingSeason} ${rawEp}`
+        : rawEp;
+      const formatted = formatMasterEpisode(labeledEp);
+      item['latest-episode'] = formatted.latestEpisode;
+      item.episode = formatted.displayEpisode;
       item.updated_at = new Date().toISOString();
 
       masterList.unshift(item);

@@ -4,19 +4,23 @@ import * as cheerio from 'cheerio';
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import {
+  MIRROR_DOMAINS,
+  parseEpisodeNumber,
+  parseSeasonNumber,
+  getEpisodeKey,
+  detectResetSeasons,
+  formatEpisodeLabel,
+  compareEpisodesDesc,
+  formatMasterEpisode
+} from './episode-utils.js';
 
 puppeteer.use(StealthPlugin());
-
-// Daftar domain mirror yang akan dicoba berurutan
-const MIRROR_DOMAINS = [
-  'https://anichin.moe',
-  'https://anichin.co',
-  'https://anichin.my'
-];
 
 const CONCURRENCY = 4;
 const PUSH_INTERVAL = 50;
 const DM_WORKER_URL = 'https://dongflix-dailymotion.zahrulmo01.workers.dev/?id=';
+const SKIP_GIT_PUSH = process.env.SKIP_GIT_PUSH === '1' || process.argv.includes('--no-push');
 
 const REAL_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
@@ -25,12 +29,6 @@ function resolveUrl(baseUrl, url) {
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
   if (url.startsWith('//')) return `https:${url}`;
   return `${baseUrl}${url.startsWith('/') ? '' : '/'}${url}`;
-}
-
-function parseEpisodeNumber(epString) {
-  if (!epString || epString === 'null') return 0;
-  const match = String(epString).match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : 0;
 }
 
 function extractCleanUrl(rawVal) {
@@ -138,7 +136,7 @@ function parseServersFromHtml(html) {
 
 async function fetchEpisodeDirect(ep) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
+  const timeout = setTimeout(() => controller.abort(), 20000);
 
   try {
     const res = await fetch(ep.link, {
@@ -226,6 +224,11 @@ async function scrapeEpisodeWithPage(page, ep) {
 }
 
 function gitPushCheckpoint(slug, count, total) {
+  if (SKIP_GIT_PUSH) {
+    console.log(`  ℹ️ [Git Checkpoint] Dilewati (SKIP_GIT_PUSH / --no-push).`);
+    return;
+  }
+
   try {
     console.log(`\n  💾 [Git Checkpoint] Mendorong progres ${count}/${total} episode ke GitHub...`);
     execSync('git config --local user.email "action@github.com"', { stdio: 'ignore' });
@@ -262,38 +265,39 @@ function updateMasterDonghuaJson(slug, latestEpisodeValue) {
 
     if (targetIndex !== -1) {
       const [updatedItem] = donghuaList.splice(targetIndex, 1);
-      let safeEp = parseEpisodeNumber(latestEpisodeValue);
+      let formatted = null;
 
-      if (!safeEp) {
-        const epFile = path.resolve(`donghua/episodes/${slug}.json`);
-        if (fs.existsSync(epFile)) {
-          try {
-            const eps = JSON.parse(fs.readFileSync(epFile, 'utf-8'));
-            if (Array.isArray(eps) && eps.length > 0) {
-              const nums = eps.map((e) => parseEpisodeNumber(e.episode)).filter((n) => n > 0);
-              if (nums.length > 0) safeEp = Math.max(...nums);
-            }
-          } catch (_) {}
-        }
+      const epFile = path.resolve(`donghua/episodes/${slug}.json`);
+      if (fs.existsSync(epFile)) {
+        try {
+          const eps = JSON.parse(fs.readFileSync(epFile, 'utf-8'));
+          if (Array.isArray(eps) && eps.length > 0) {
+            const sorted = [...eps].sort(compareEpisodesDesc);
+            const resetSeasons = detectResetSeasons(sorted);
+            formatted = formatMasterEpisode(sorted[0], resetSeasons);
+          }
+        } catch (_) {}
       }
 
-      if (!safeEp) {
-        if (updatedItem['latest-episode'] && updatedItem['latest-episode'] !== 'null') {
-          safeEp = parseEpisodeNumber(updatedItem['latest-episode']);
-        } else if (updatedItem.episode && updatedItem.episode !== 'null') {
-          safeEp = parseEpisodeNumber(updatedItem.episode);
-        }
+      if (!formatted && latestEpisodeValue) {
+        formatted = formatMasterEpisode(latestEpisodeValue);
       }
 
-      const finalEpString = (safeEp && safeEp > 0) ? String(safeEp) : '1';
+      if (!formatted) {
+        const fallbackRaw =
+          (updatedItem['latest-episode'] && updatedItem['latest-episode'] !== 'null')
+            ? updatedItem['latest-episode']
+            : updatedItem.episode;
+        formatted = formatMasterEpisode(fallbackRaw);
+      }
 
-      updatedItem['latest-episode'] = finalEpString;
-      updatedItem.episode = `Ep ${finalEpString}`;
+      updatedItem['latest-episode'] = formatted.latestEpisode;
+      updatedItem.episode = formatted.displayEpisode;
       updatedItem.updated_at = new Date().toISOString();
 
       donghuaList.unshift(updatedItem);
       fs.writeFileSync(masterPath, JSON.stringify(donghuaList, null, 2), 'utf-8');
-      console.log(`  🔝 Berhasil memindahkan ${slug} (Ep ${finalEpString}) ke urutan teratas di donghua.json!`);
+      console.log(`  🔝 Berhasil memindahkan ${slug} (${formatted.displayEpisode}) ke urutan teratas di donghua.json!`);
     }
   } catch (err) {
     console.warn(`  ⚠️ Gagal memperbarui urutan donghua.json: ${err.message}`);
@@ -313,26 +317,37 @@ const epArg = process.argv.find(arg => arg.startsWith('--episodes='));
 if (epArg) {
   const epStr = epArg.split('=')[1];
   if (epStr) {
-    targetFilterEpisodes = new Set(
-      epStr.split(',').map(s => parseEpisodeNumber(s.trim())).filter(n => n > 0)
-    );
+    targetFilterEpisodes = epStr
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean)
+      .map(raw => {
+        const hasSeason = /\b(?:season|s)[\s-]*0*\d+\b/i.test(raw);
+        return {
+          hasSeason,
+          season: hasSeason ? parseSeasonNumber(raw) : null,
+          num: parseEpisodeNumber(raw)
+        };
+      })
+      .filter(f => f.num > 0);
   }
 }
 
 // Cek apakah halaman memiliki container episode
 function hasEpisodeContainer(html) {
   if (!html) return false;
+  if (html.includes('Just a moment...') || html.includes('challenge-running')) return false;
   return html.includes('eplister') || 
          html.includes('episodelist') || 
          html.includes('bxcl') || 
-         html.includes('clstyle') ||
-         html.includes('-episode-');
+         html.includes('clstyle');
 }
 
 async function run() {
   console.log(`=== Memulai High-Speed Scrape Multi-Mirror: ${cleanSlug} (Workers: ${CONCURRENCY}) ===`);
-  if (targetFilterEpisodes && targetFilterEpisodes.size > 0) {
-    console.log(`🎯 Mode Parsial Aktif: Memproses episode [${Array.from(targetFilterEpisodes).join(', ')}]`);
+  if (targetFilterEpisodes && targetFilterEpisodes.length > 0) {
+    const labelList = targetFilterEpisodes.map(f => f.hasSeason ? `S${f.season} ${f.num}` : String(f.num));
+    console.log(`🎯 Mode Parsial Aktif: Memproses episode [${labelList.join(', ')}]`);
   }
 
   const outDir = path.resolve('donghua/episodes');
@@ -348,8 +363,8 @@ async function run() {
     }
   }
 
-  const existingEpNumbers = new Set(
-    existingEpisodes.map((ep) => parseEpisodeNumber(ep.episode))
+  const existingEpKeys = new Set(
+    existingEpisodes.map((ep) => getEpisodeKey(ep))
   );
 
   let rawEpisodeList = [];
@@ -359,15 +374,15 @@ async function run() {
   // Susun semua target URL yang akan diuji dari semua mirror
   const testUrls = [];
   for (const domain of MIRROR_DOMAINS) {
-    testUrls.push({ domain, url: `${domain}/series/${cleanSlug}/` });
     testUrls.push({ domain, url: `${domain}/donghua/${cleanSlug}/` });
+    testUrls.push({ domain, url: `${domain}/series/${cleanSlug}/` });
     testUrls.push({ domain, url: `${domain}/${cleanSlug}/` });
     testUrls.push({ domain, url: `${domain}/anime/${cleanSlug}/` });
   }
 
   let indexHtml = null;
 
-  // 1. Coba Direct HTTP Fetch ke semua mirror (anichin.my / anichin.co / anichin.moe)
+  // 1. Coba Direct HTTP Fetch ke semua mirror (anichin.co / anichin.moe / anichin.my)
   console.log('  🔍 Menguji mirror HTTP langsung...');
   for (const target of testUrls) {
     try {
@@ -376,7 +391,7 @@ async function run() {
           'User-Agent': REAL_USER_AGENT,
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
         },
-        signal: AbortSignal.timeout(9000)
+        signal: AbortSignal.timeout(20000)
       });
 
       if (res.ok) {
@@ -448,32 +463,47 @@ async function run() {
   });
 
   if (rawEpisodeList.length === 0) {
+    const slugLower = cleanSlug.toLowerCase();
     $('a[href*="-episode-"]').each((_, a) => {
       const linkEl = $(a);
       const fullLink = resolveUrl(activeBaseUrl, linkEl.attr('href') || '');
+      if (!fullLink.toLowerCase().includes(slugLower)) return;
       const rawText = linkEl.text().trim();
       const num = parseEpisodeNumber(rawText) || parseEpisodeNumber(fullLink);
-      if (fullLink && num > 0 && !rawEpisodeList.some(e => parseEpisodeNumber(e.epNum) === num)) {
-        rawEpisodeList.push({
-          epNum: String(num),
-          title: `Episode ${num}`,
-          link: fullLink,
-          date: '-'
-        });
+      const candidate = {
+        epNum: String(num),
+        title: rawText || `Episode ${num}`,
+        link: fullLink,
+        date: '-'
+      };
+      const key = getEpisodeKey(candidate);
+      if (fullLink && num > 0 && !rawEpisodeList.some(e => getEpisodeKey(e) === key)) {
+        rawEpisodeList.push(candidate);
       }
     });
   }
 
-  if (!latestEpisodeFound && rawEpisodeList.length > 0) {
-    latestEpisodeFound = rawEpisodeList[0].epNum || '1';
+  // Deteksi apakah ada Season 2+ yang digabung dengan penomoran ulang (reset ke Ep 01)
+  const resetSeasons = detectResetSeasons([...existingEpisodes, ...rawEpisodeList]);
+  for (const ep of rawEpisodeList) {
+    const season = parseSeasonNumber(ep);
+    ep.epNum = formatEpisodeLabel(ep.epNum, season, resetSeasons);
+  }
+
+  if (rawEpisodeList.length > 0) {
+    const sortedWeb = [...rawEpisodeList].sort(compareEpisodesDesc);
+    latestEpisodeFound = sortedWeb[0];
   }
 
   const newEpisodesToScrape = rawEpisodeList.filter((ep) => {
     const num = parseEpisodeNumber(ep.epNum);
-    if (targetFilterEpisodes && targetFilterEpisodes.size > 0) {
-      return targetFilterEpisodes.has(num);
+    const season = parseSeasonNumber(ep);
+    if (targetFilterEpisodes && targetFilterEpisodes.length > 0) {
+      return targetFilterEpisodes.some(f =>
+        f.hasSeason ? (f.season === season && f.num === num) : (f.num === num)
+      );
     }
-    return !existingEpNumbers.has(num);
+    return !existingEpKeys.has(getEpisodeKey(ep));
   });
 
   console.log(`Total episode di web: ${rawEpisodeList.length}`);
@@ -495,12 +525,10 @@ async function run() {
 
   const saveProgress = () => {
     const combinedMap = new Map();
-    existingEpisodes.forEach(ep => combinedMap.set(parseEpisodeNumber(ep.episode), ep));
-    newlyScrapedResults.forEach(ep => combinedMap.set(parseEpisodeNumber(ep.episode), ep));
+    existingEpisodes.forEach(ep => combinedMap.set(getEpisodeKey(ep), ep));
+    newlyScrapedResults.forEach(ep => combinedMap.set(getEpisodeKey(ep), ep));
 
-    const finalSorted = Array.from(combinedMap.values()).sort((a, b) => {
-      return parseEpisodeNumber(b.episode) - parseEpisodeNumber(a.episode);
-    });
+    const finalSorted = Array.from(combinedMap.values()).sort(compareEpisodesDesc);
 
     fs.writeFileSync(targetJsonPath, JSON.stringify(finalSorted, null, 2), 'utf-8');
   };

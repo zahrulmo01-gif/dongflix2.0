@@ -2,30 +2,34 @@ import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
 import * as cheerio from 'cheerio';
+import {
+  MIRROR_DOMAINS,
+  parseEpisodeNumber,
+  parseSeasonNumber,
+  getEpisodeKey,
+  detectResetSeasons,
+  compareEpisodesDesc,
+  formatMasterEpisode
+} from './episode-utils.js';
 
-const BASE_URL = 'https://anichin.moe';
+const SKIP_GIT_PUSH = process.env.SKIP_GIT_PUSH === '1' || process.argv.includes('--no-push');
 
-function cleanText(text) {
-  return (text || '').replace(/\s+/g, ' ').trim();
-}
+function gitCommitAndPush(slug, epLabel) {
+  if (SKIP_GIT_PUSH) {
+    console.log(`  ℹ️ Git commit/push dilewati (SKIP_GIT_PUSH / --no-push).`);
+    return;
+  }
 
-function parseEpisodeNumber(epString) {
-  if (!epString || epString === 'null') return 0;
-  const match = String(epString).match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : 0;
-}
-
-function gitCommitAndPush(slug, epNum) {
   try {
     console.log(`  💾 Menyimpan & commit perubahan untuk ${slug}...`);
     execSync('git config --local user.email "action@github.com"', { stdio: 'ignore' });
     execSync('git config --local user.name "GitHub Action Bot"', { stdio: 'ignore' });
     execSync(`git add donghua/donghua.json donghua/episodes/${slug}.json`, { stdio: 'ignore' });
-    
+
     const status = execSync('git status --porcelain').toString().trim();
     if (status) {
-      execSync(`git commit -m "Auto Update: ${slug} (Ep ${epNum}) [skip ci]"`, { stdio: 'inherit' });
-      
+      execSync(`git commit -m "Auto Update: ${slug} (${epLabel}) [skip ci]"`, { stdio: 'inherit' });
+
       try {
         execSync('git pull --rebase origin main', { stdio: 'inherit' });
       } catch (_) {
@@ -45,7 +49,7 @@ function gitCommitAndPush(slug, epNum) {
   }
 }
 
-async function fetchHtmlWithTimeout(url, timeoutMs = 15000) {
+async function fetchHtmlWithTimeout(url, timeoutMs = 20000) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -59,14 +63,16 @@ async function fetchHtmlWithTimeout(url, timeoutMs = 15000) {
     });
     clearTimeout(timeout);
     if (!res.ok) return null;
-    return await res.text();
+    const html = await res.text();
+    if (html.includes('Just a moment...') || html.includes('challenge-running')) return null;
+    return html;
   } catch (_) {
     clearTimeout(timeout);
     return null;
   }
 }
 
-async function getWebLatestEpisode(slug) {
+async function getWebEpisodeInfo(slug) {
   const slugAliases = {
     'renegade-immortal': ['xian-ni', 'xian-ni-sub-indo', 'renegade-immortal-sub-indo'],
     'perfect-world': ['wanmei-shijie', 'perfect-world-sub-indo'],
@@ -85,19 +91,35 @@ async function getWebLatestEpisode(slug) {
   if (!slug.endsWith('-sub-indo')) possible.push(`${slug}-sub-indo`);
 
   const urls = [];
-  possible.forEach(s => {
-    urls.push(`${BASE_URL}/${s}/`);
-    urls.push(`${BASE_URL}/donghua/${s}/`);
-    urls.push(`${BASE_URL}/anime/${s}/`);
-  });
+  for (const domain of MIRROR_DOMAINS) {
+    for (const s of possible) {
+      urls.push(`${domain}/donghua/${s}/`);
+      urls.push(`${domain}/series/${s}/`);
+      urls.push(`${domain}/${s}/`);
+      urls.push(`${domain}/anime/${s}/`);
+    }
+  }
 
   for (const url of urls) {
     const html = await fetchHtmlWithTimeout(url);
     if (!html) continue;
 
     const $ = cheerio.load(html);
-    let epFound = '';
+    const episodes = [];
 
+    $('.eplister ul li, .episodelist ul li, ul.clstyle li, .bxcl ul li, ul[class*="episode"] li').each((_, el) => {
+      const item = $(el);
+      const linkEl = item.find('a');
+      const link = linkEl.attr('href') || '';
+      const epNum = item.find('.epl-num, .epx, .centang').text().trim() || linkEl.text().trim();
+      const title = item.find('.epl-title').text().trim() || linkEl.attr('title') || epNum;
+
+      if (link && parseEpisodeNumber(epNum) > 0) {
+        episodes.push({ epNum, title, link });
+      }
+    });
+
+    let epFound = '';
     $('.lastend .inep, .episodegap, .epcur, .epcurlast, div').each((_, el) => {
       const txt = $(el).text().trim();
       if (txt.includes('Episode Baru')) {
@@ -106,13 +128,28 @@ async function getWebLatestEpisode(slug) {
       }
     });
 
-    if (!epFound) {
-      const firstEpItem = $('.eplister ul li, .episodelist ul li, ul.clstyle li, .bxcl ul li').first();
-      const num = firstEpItem.find('.epl-num, .epx').text().trim() || firstEpItem.find('a').text().trim();
-      if (num) epFound = num;
+    if (episodes.length > 0) {
+      const sorted = [...episodes].sort(compareEpisodesDesc);
+      const resetSeasons = detectResetSeasons(sorted);
+      const latestFormatted = formatMasterEpisode(sorted[0], resetSeasons);
+      return {
+        episodes: sorted,
+        keys: new Set(sorted.map(getEpisodeKey)),
+        totalEpisodes: sorted.length,
+        latestEpisode: sorted[0],
+        latestEpRaw: latestFormatted.displayEpisode
+      };
     }
 
-    if (epFound) return epFound;
+    if (epFound) {
+      return {
+        episodes: [],
+        keys: new Set(),
+        totalEpisodes: 0,
+        latestEpisode: null,
+        latestEpRaw: epFound
+      };
+    }
   }
 
   return null;
@@ -165,45 +202,60 @@ async function main() {
     console.log(`\n[${i + 1}/${total}] Memeriksa: ${item.title} (${slug})`);
 
     const epFilePath = path.join(episodesDir, `${slug}.json`);
-    let localHighestEp = 0;
+    let localEpisodes = [];
 
     if (fs.existsSync(epFilePath)) {
       try {
         const epData = JSON.parse(fs.readFileSync(epFilePath, 'utf-8'));
-        if (Array.isArray(epData) && epData.length > 0) {
-          const numbers = epData.map(e => parseEpisodeNumber(e.episode)).filter(n => n > 0);
-          localHighestEp = numbers.length > 0 ? Math.max(...numbers) : 0;
-        }
+        if (Array.isArray(epData)) localEpisodes = epData;
       } catch (_) {}
     }
 
-    const webLatestEpRaw = await getWebLatestEpisode(slug);
-    const webHighestEp = parseEpisodeNumber(webLatestEpRaw);
+    const sortedLocal = [...localEpisodes].sort(compareEpisodesDesc);
+    const localResetSeasons = detectResetSeasons(sortedLocal);
+    const localLatest = sortedLocal.length > 0 ? formatMasterEpisode(sortedLocal[0], localResetSeasons) : null;
+    const localEpKeys = new Set(localEpisodes.map(getEpisodeKey));
+    const localHighestEp = sortedLocal.length > 0 ? parseEpisodeNumber(sortedLocal[0].episode) : 0;
 
-    console.log(`  - Episode Lokal : ${localHighestEp > 0 ? localHighestEp : 'Belum discrape'}`);
-    console.log(`  - Episode di Web: ${webHighestEp > 0 ? webHighestEp : (webLatestEpRaw || 'Tidak terdeteksi')}`);
+    const webInfo = await getWebEpisodeInfo(slug);
+    let missingCount = 0;
+    if (webInfo && webInfo.keys.size > 0) {
+      for (const key of webInfo.keys) {
+        if (!localEpKeys.has(key)) missingCount++;
+      }
+    }
+
+    const webHighestEp = webInfo ? parseEpisodeNumber(webInfo.latestEpRaw) : 0;
+
+    console.log(`  - Episode Lokal : ${localLatest ? `${localLatest.displayEpisode} (${localEpisodes.length} ep)` : 'Belum discrape'}`);
+    console.log(`  - Episode di Web: ${webInfo ? `${webInfo.latestEpRaw}${webInfo.totalEpisodes > 0 ? ` (${webInfo.totalEpisodes} ep, ${missingCount} baru)` : ''}` : 'Tidak terdeteksi'}`);
 
     // Jika mode checklist terpilih, selalu jalankan scrape untuk donghua tersebut
     const isTargetSelected = targetSelectedSlugs && targetSelectedSlugs.has(String(slug).toLowerCase());
+    const hasNewWebEpisodes = missingCount > 0 || (webInfo && webInfo.totalEpisodes === 0 && webHighestEp > localHighestEp);
 
-    if (isTargetSelected || webHighestEp > localHighestEp || localHighestEp === 0) {
+    if (isTargetSelected || hasNewWebEpisodes || localEpisodes.length === 0) {
       console.log(`  🚀 Memulai proses scrape episode untuk ${slug}...`);
 
       try {
-        execSync(`node admin/scraper-episodes.js ${slug}`, { stdio: 'inherit' });
+        const extraFlag = SKIP_GIT_PUSH ? ' --no-push' : '';
+        execSync(`node admin/scraper-episodes.js ${slug}${extraFlag}`, { stdio: 'inherit' });
 
-        let finalEpNum = webHighestEp || parseEpisodeNumber(webLatestEpRaw);
-        
+        let formatted = null;
+
         if (fs.existsSync(epFilePath)) {
           try {
             const savedEps = JSON.parse(fs.readFileSync(epFilePath, 'utf-8'));
             if (Array.isArray(savedEps) && savedEps.length > 0) {
-              const nums = savedEps.map(e => parseEpisodeNumber(e.episode)).filter(n => n > 0);
-              if (nums.length > 0) {
-                finalEpNum = Math.max(...nums);
-              }
+              const sortedSaved = [...savedEps].sort(compareEpisodesDesc);
+              const resetSeasons = detectResetSeasons(sortedSaved);
+              formatted = formatMasterEpisode(sortedSaved[0], resetSeasons);
             }
           } catch (_) {}
+        }
+
+        if (!formatted && webInfo && webInfo.latestEpisode) {
+          formatted = formatMasterEpisode(webInfo.latestEpisode);
         }
 
         const currentMaster = JSON.parse(fs.readFileSync(masterPath, 'utf-8'));
@@ -211,16 +263,18 @@ async function main() {
 
         if (targetIndex > -1) {
           const [updatedItem] = currentMaster.splice(targetIndex, 1);
-          let safeEp = (finalEpNum && finalEpNum > 0) ? String(finalEpNum) : (updatedItem['latest-episode'] || '1');
+          if (!formatted) {
+            formatted = formatMasterEpisode(updatedItem['latest-episode'] || updatedItem.episode || '1');
+          }
 
-          updatedItem['latest-episode'] = safeEp;
-          updatedItem.episode = `Ep ${safeEp}`;
+          updatedItem['latest-episode'] = formatted.latestEpisode;
+          updatedItem.episode = formatted.displayEpisode;
           updatedItem.updated_at = new Date().toISOString();
 
           currentMaster.unshift(updatedItem);
           fs.writeFileSync(masterPath, JSON.stringify(currentMaster, null, 2), 'utf-8');
 
-          gitCommitAndPush(slug, safeEp);
+          gitCommitAndPush(slug, formatted.displayEpisode);
         }
 
       } catch (err) {

@@ -1,5 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import {
+  detectResetSeasons,
+  compareEpisodesDesc,
+  formatMasterEpisode
+} from './episode-utils.js';
 
 const masterPath = path.resolve('donghua/donghua.json');
 const episodesDir = path.resolve('donghua/episodes');
@@ -12,12 +17,6 @@ function sanitizeTitle(rawTitle) {
     return str.slice(0, half).trim();
   }
   return str;
-}
-
-function parseEpisodeNumber(epString) {
-  if (!epString || epString === 'null' || epString === null) return 0;
-  const match = String(epString).match(/(\d+(\.\d+)?)/);
-  return match ? parseFloat(match[1]) : 0;
 }
 
 function runCleaner() {
@@ -51,7 +50,7 @@ function runCleaner() {
     const currentEp = String(item.episode || '').trim().toLowerCase();
 
     if (currentLatest === 'null' || currentLatest === '' || currentEp.includes('null') || currentEp === '') {
-      let resolvedEp = 0;
+      let formatted = null;
 
       // Cari dari file episode lokal yang sudah tersimpan
       const epFile = path.join(episodesDir, `${item.slug}.json`);
@@ -59,24 +58,20 @@ function runCleaner() {
         try {
           const episodes = JSON.parse(fs.readFileSync(epFile, 'utf-8'));
           if (Array.isArray(episodes) && episodes.length > 0) {
-            const nums = episodes.map(e => parseEpisodeNumber(e.episode)).filter(n => n > 0);
-            if (nums.length > 0) {
-              resolvedEp = Math.max(...nums);
-            }
+            const sorted = [...episodes].sort(compareEpisodesDesc);
+            const resetSeasons = detectResetSeasons(sorted);
+            formatted = formatMasterEpisode(sorted[0], resetSeasons);
           }
         } catch (_) {}
       }
 
       // Jika dari file tidak dapat, coba ekstrak angka dari teks yang ada
-      if (!resolvedEp) {
-        resolvedEp = parseEpisodeNumber(item.episode) || parseEpisodeNumber(item['latest-episode']);
+      if (!formatted) {
+        formatted = formatMasterEpisode(item.episode || item['latest-episode'] || '1');
       }
 
-      // Fallback terakhir: default ke 1
-      const finalEpString = resolvedEp > 0 ? String(resolvedEp) : '1';
-
-      item['latest-episode'] = finalEpString;
-      item.episode = `Ep ${finalEpString}`;
+      item['latest-episode'] = formatted.latestEpisode;
+      item.episode = formatted.displayEpisode;
       item.updated_at = item.updated_at || new Date().toISOString();
       wasModified = true;
     }
