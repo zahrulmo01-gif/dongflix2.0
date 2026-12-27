@@ -90,12 +90,21 @@ async function fetchCatalogHttp(pageNum) {
     endpoints.push({
       domain,
       url: pageNum === 1 
+        ? `${domain}/anime/?status=&type=&order=update` 
+        : `${domain}/anime/page/${pageNum}/?status=&type=&order=update`
+    });
+    endpoints.push({
+      domain,
+      url: pageNum === 1 
         ? `${domain}/donghua/` 
         : `${domain}/donghua/page/${pageNum}/`
     });
   }
 
+  const blockedDomains = new Set();
+
   for (const item of endpoints) {
+    if (blockedDomains.has(item.domain)) continue;
     try {
       const res = await fetch(item.url, {
         headers: {
@@ -103,17 +112,28 @@ async function fetchCatalogHttp(pageNum) {
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           'Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8'
         },
-        signal: AbortSignal.timeout(10000)
+        signal: AbortSignal.timeout(12000)
       });
+
+      if (res.status === 403 || res.status === 503 || res.status === 525) {
+        blockedDomains.add(item.domain);
+        continue;
+      }
 
       if (res.ok) {
         const html = await res.text();
+        if (html.includes('Just a moment...') || html.includes('Checking your browser')) {
+          blockedDomains.add(item.domain);
+          continue;
+        }
         if (hasCatalogContainer(html)) {
           console.log(`  ⚡ Berhasil ambil katalog via HTTP: ${item.url}`);
           return { html, domain: item.domain };
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      blockedDomains.add(item.domain);
+    }
   }
 
   return null;
@@ -225,9 +245,9 @@ async function main() {
     console.log(`🔍 Mengambil katalog halaman ${pageNum}...`);
     let catalogData = await fetchCatalogHttp(pageNum);
 
-    // Jika direct fetch gagal total, baru fallback pakai Puppeteer
+    // Jika direct fetch gagal total, baru fallback pakai Puppeteer ke semua mirror
     if (!catalogData) {
-      console.log('⚠️ HTTP direct fetch diblokir, menjalankan browser fallback...');
+      console.log('⚠️ HTTP direct fetch diblokir, menjalankan browser fallback ke semua mirror...');
       const browser = await puppeteer.launch({
         headless: 'new',
         protocolTimeout: 240000,
@@ -237,14 +257,35 @@ async function main() {
       try {
         const page = await browser.newPage();
         await page.setUserAgent(REAL_USER_AGENT);
-        const targetUrl = pageNum === 1
-          ? `https://anichin.co/donghua/?status=&type=&order=update`
-          : `https://anichin.co/donghua/page/${pageNum}/?status=&type=&order=update`;
 
-        await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 35000 });
-        const html = await page.content();
-        if (hasCatalogContainer(html)) {
-          catalogData = { html, domain: 'https://anichin.co' };
+        for (const domain of MIRROR_DOMAINS) {
+          const fallbackUrls = pageNum === 1
+            ? [
+                `${domain}/donghua/?status=&type=&order=update`,
+                `${domain}/anime/?status=&type=&order=update`,
+                `${domain}/donghua/`
+              ]
+            : [
+                `${domain}/donghua/page/${pageNum}/?status=&type=&order=update`,
+                `${domain}/anime/page/${pageNum}/?status=&type=&order=update`,
+                `${domain}/donghua/page/${pageNum}/`
+              ];
+
+          for (const targetUrl of fallbackUrls) {
+            try {
+              console.log(`  ➡️ [Browser] Mencoba katalog: ${targetUrl}`);
+              await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+              const html = await page.content();
+              if (hasCatalogContainer(html)) {
+                catalogData = { html, domain };
+                console.log(`  ✅ Berhasil ambil katalog via browser: ${targetUrl}`);
+                break;
+              }
+            } catch (err) {
+              console.warn(`  ⚠️ Gagal di ${targetUrl}: ${err.message}`);
+            }
+          }
+          if (catalogData) break;
         }
       } catch (err) {
         console.warn(`Browser fallback gagal: ${err.message}`);

@@ -149,12 +149,12 @@ function parseServersFromHtml(html) {
   return [...okruServers, ...dtubeServers, ...dailyServers, ...otherServers];
 }
 
-async function fetchEpisodeDirect(ep) {
+async function fetchEpisodeUrlOnce(url) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 15000);
 
   try {
-    const res = await fetch(ep.link, {
+    const res = await fetch(url, {
       signal: controller.signal,
       headers: {
         'User-Agent': REAL_USER_AGENT,
@@ -173,18 +173,40 @@ async function fetchEpisodeDirect(ep) {
 
     const servers = parseServersFromHtml(html);
     if (servers.length === 0) return null;
-
-    return {
-      episode: ep.epNum,
-      title: ep.title,
-      link: ep.link,
-      date: ep.date,
-      servers
-    };
+    return servers;
   } catch (_) {
     clearTimeout(timeout);
     return null;
   }
+}
+
+async function fetchEpisodeDirect(ep) {
+  const candidateUrls = [ep.link];
+  try {
+    const parsed = new URL(ep.link);
+    const epPath = parsed.pathname + parsed.search;
+    for (const domain of MIRROR_DOMAINS) {
+      const altUrl = `${domain}${epPath}`;
+      if (!candidateUrls.includes(altUrl)) {
+        candidateUrls.push(altUrl);
+      }
+    }
+  } catch (_) {}
+
+  for (const url of candidateUrls) {
+    const servers = await fetchEpisodeUrlOnce(url);
+    if (servers && servers.length > 0) {
+      return {
+        episode: ep.epNum,
+        title: ep.title,
+        link: url,
+        date: ep.date,
+        servers
+      };
+    }
+  }
+
+  return null;
 }
 
 async function launchBrowser() {
