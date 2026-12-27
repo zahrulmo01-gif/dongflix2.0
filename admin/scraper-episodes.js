@@ -114,9 +114,9 @@ function parseServersFromHtml(html) {
     const l = s.link.toLowerCase();
     const n = s.name.toLowerCase();
 
-    if (l.includes('ok.ru') || n.includes('ok.ru') || n.includes('okru')) {
+    if (l.includes('ok.ru')) {
       okruServers.push({ name: 'OK.ru', link: s.link });
-    } else if (l.includes('d.tube') || n.includes('d.tube') || n.includes('dtube')) {
+    } else if (l.includes('d.tube')) {
       dtubeServers.push({ name: 'D-Tube', link: s.link });
     } else if (l.includes('dailymotion.com') || l.includes('nunadrama') || n.includes('dailymotion')) {
       const dmId = extractDailymotionId(s.link);
@@ -127,7 +127,16 @@ function parseServersFromHtml(html) {
         });
       }
     } else {
-      otherServers.push(s);
+      let cleanName = s.name;
+      if (n.includes('ok.ru') || n.includes('okru') || n.includes('d.tube') || n.includes('dtube')) {
+        try {
+          const host = new URL(s.link).hostname.replace(/^www\./, '').split('.')[0];
+          cleanName = host ? host.charAt(0).toUpperCase() + host.slice(1) : 'Mirror';
+        } catch (_) {
+          cleanName = 'Mirror';
+        }
+      }
+      otherServers.push({ name: cleanName, link: s.link });
     }
   }
 
