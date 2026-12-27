@@ -1,8 +1,16 @@
 export const MIRROR_DOMAINS = [
   'https://anichin.co',
-  'https://anichin.moe',
   'https://anichin.my',
-  'https://anichin.site'
+  'https://anichin.moe',
+  'https://donghive.vip',
+  'https://donghub.vip',
+  'https://nontondonghua.com',
+  'https://anichin.site',
+  'https://anichin.vip',
+  'https://anichin.top',
+  'https://anichin.dev',
+  'https://anichin.club',
+  'https://anichin.xyz'
 ];
 
 export function parseEpisodeNumber(epString) {

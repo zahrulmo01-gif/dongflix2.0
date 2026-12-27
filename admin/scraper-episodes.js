@@ -382,20 +382,31 @@ async function run() {
 
   let indexHtml = null;
 
-  // 1. Coba Direct HTTP Fetch ke semua mirror (anichin.co / anichin.moe / anichin.my)
+  // 1. Coba Direct HTTP Fetch ke semua mirror (skip sisa path jika domain kena CF 403 / error jaringan)
   console.log('  🔍 Menguji mirror HTTP langsung...');
+  const blockedDomains = new Set();
   for (const target of testUrls) {
+    if (blockedDomains.has(target.domain)) continue;
     try {
       const res = await fetch(target.url, {
         headers: { 
           'User-Agent': REAL_USER_AGENT,
           'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
         },
-        signal: AbortSignal.timeout(20000)
+        signal: AbortSignal.timeout(15000)
       });
+
+      if (res.status === 403 || res.status === 525 || res.status === 503) {
+        blockedDomains.add(target.domain);
+        continue;
+      }
 
       if (res.ok) {
         const text = await res.text();
+        if (text.includes('Just a moment...') || text.includes('challenge-running')) {
+          blockedDomains.add(target.domain);
+          continue;
+        }
         if (hasEpisodeContainer(text)) {
           indexHtml = text;
           activeBaseUrl = target.domain;
@@ -403,7 +414,9 @@ async function run() {
           break;
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      blockedDomains.add(target.domain);
+    }
   }
 
   let browser = null;

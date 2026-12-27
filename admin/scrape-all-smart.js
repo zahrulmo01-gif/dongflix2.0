@@ -49,7 +49,7 @@ function gitCommitAndPush(slug, epLabel) {
   }
 }
 
-async function fetchHtmlWithTimeout(url, timeoutMs = 20000) {
+async function fetchHtmlWithTimeout(url, timeoutMs = 15000) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -62,13 +62,18 @@ async function fetchHtmlWithTimeout(url, timeoutMs = 20000) {
       }
     });
     clearTimeout(timeout);
-    if (!res.ok) return null;
+    if (res.status === 403 || res.status === 525 || res.status === 503) {
+      return { html: null, domainBlocked: true };
+    }
+    if (!res.ok) return { html: null, domainBlocked: false };
     const html = await res.text();
-    if (html.includes('Just a moment...') || html.includes('challenge-running')) return null;
-    return html;
+    if (html.includes('Just a moment...') || html.includes('challenge-running')) {
+      return { html: null, domainBlocked: true };
+    }
+    return { html, domainBlocked: false };
   } catch (_) {
     clearTimeout(timeout);
-    return null;
+    return { html: null, domainBlocked: true };
   }
 }
 
@@ -90,18 +95,25 @@ async function getWebEpisodeInfo(slug) {
   if (slugAliases[slug]) possible.push(...slugAliases[slug]);
   if (!slug.endsWith('-sub-indo')) possible.push(`${slug}-sub-indo`);
 
-  const urls = [];
+  const targets = [];
   for (const domain of MIRROR_DOMAINS) {
     for (const s of possible) {
-      urls.push(`${domain}/donghua/${s}/`);
-      urls.push(`${domain}/series/${s}/`);
-      urls.push(`${domain}/${s}/`);
-      urls.push(`${domain}/anime/${s}/`);
+      targets.push({ domain, url: `${domain}/donghua/${s}/` });
+      targets.push({ domain, url: `${domain}/series/${s}/` });
+      targets.push({ domain, url: `${domain}/${s}/` });
+      targets.push({ domain, url: `${domain}/anime/${s}/` });
     }
   }
 
-  for (const url of urls) {
-    const html = await fetchHtmlWithTimeout(url);
+  const blockedDomains = new Set();
+
+  for (const target of targets) {
+    if (blockedDomains.has(target.domain)) continue;
+    const { html, domainBlocked } = await fetchHtmlWithTimeout(target.url);
+    if (domainBlocked) {
+      blockedDomains.add(target.domain);
+      continue;
+    }
     if (!html) continue;
 
     const $ = cheerio.load(html);
