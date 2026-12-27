@@ -67,44 +67,7 @@ function extractDailymotionId(url) {
   return null;
 }
 
-function parseServersFromHtml(html) {
-  const $$ = cheerio.load(html);
-  const rawServers = [];
-
-  $$('select.mirror option, select[name="server"] option, .server-select option').each((_, opt) => {
-    const o = $$(opt);
-    let name = o.text().trim();
-    const val = o.attr('value') || '';
-
-    if (name && !name.toLowerCase().includes('pilih server')) {
-      const cleanLink = extractCleanUrl(val);
-      if (cleanLink && !rawServers.some((s) => s.link === cleanLink)) {
-        rawServers.push({ name, link: cleanLink });
-      }
-    }
-  });
-
-  $$('.mirror a, .mobius a, ul.post-servers li a').each((_, a) => {
-    const el = $$(a);
-    let name = el.text().trim();
-    const rawHref = el.attr('href') || el.attr('data-embed') || '';
-
-    if (name && rawHref && rawHref !== '#' && !name.toLowerCase().includes('pilih server')) {
-      const cleanLink = extractCleanUrl(rawHref);
-      if (cleanLink && !rawServers.some((s) => s.link === cleanLink)) {
-        rawServers.push({ name, link: cleanLink });
-      }
-    }
-  });
-
-  const defaultIframe = $$('.player-embed iframe, #pembed iframe, .responsive-embed-stream iframe').attr('src');
-  if (defaultIframe) {
-    const cleanIframe = extractCleanUrl(defaultIframe);
-    if (cleanIframe && !rawServers.some((s) => s.link === cleanIframe)) {
-      rawServers.unshift({ name: 'Default', link: cleanIframe });
-    }
-  }
-
+function normalizeAndSortServers(rawServers) {
   const okruServers = [];
   const dtubeServers = [];
   const dailyServers = [];
@@ -149,6 +112,129 @@ function parseServersFromHtml(html) {
   return [...okruServers, ...dtubeServers, ...dailyServers, ...otherServers];
 }
 
+function parseServersFromHtml(html) {
+  const $$ = cheerio.load(html);
+  const rawServers = [];
+
+  $$('select.mirror option, select[name="server"] option, .server-select option').each((_, opt) => {
+    const o = $$(opt);
+    let name = o.text().trim();
+    const val = o.attr('value') || '';
+
+    if (name && !name.toLowerCase().includes('pilih server')) {
+      const cleanLink = extractCleanUrl(val);
+      if (cleanLink && !rawServers.some((s) => s.link === cleanLink)) {
+        rawServers.push({ name, link: cleanLink });
+      }
+    }
+  });
+
+  $$('.mirror a, .mobius a, ul.post-servers li a').each((_, a) => {
+    const el = $$(a);
+    let name = el.text().trim();
+    const rawHref = el.attr('href') || el.attr('data-embed') || '';
+
+    if (name && rawHref && rawHref !== '#' && !name.toLowerCase().includes('pilih server')) {
+      const cleanLink = extractCleanUrl(rawHref);
+      if (cleanLink && !rawServers.some((s) => s.link === cleanLink)) {
+        rawServers.push({ name, link: cleanLink });
+      }
+    }
+  });
+
+  const defaultIframe = $$('.player-embed iframe, #pembed iframe, .responsive-embed-stream iframe').attr('src');
+  if (defaultIframe) {
+    const cleanIframe = extractCleanUrl(defaultIframe);
+    if (cleanIframe && !rawServers.some((s) => s.link === cleanIframe)) {
+      rawServers.unshift({ name: 'Default', link: cleanIframe });
+    }
+  }
+
+  return normalizeAndSortServers(rawServers);
+}
+
+async function fetchAjaxServersFromHtml(html, pageUrl) {
+  const $$ = cheerio.load(html);
+  const episodeId = $$('#as-servers').attr('data-episode');
+  if (!episodeId) return [];
+
+  let origin = '';
+  try {
+    origin = new URL(pageUrl).origin;
+  } catch (_) {
+    return [];
+  }
+
+  const headers = {
+    'User-Agent': REAL_USER_AGENT,
+    'Accept': 'application/json, text/javascript, */*; q=0.01',
+    'Referer': pageUrl,
+    'X-Requested-With': 'XMLHttpRequest'
+  };
+
+  try {
+    const listRes = await fetch(
+      `${origin}/api/theme/episode/servers?episodeId=${encodeURIComponent(episodeId)}`,
+      { headers, signal: AbortSignal.timeout(12000) }
+    );
+    if (!listRes.ok) return [];
+    const listData = await listRes.json();
+    if (!listData || !listData.html) return [];
+
+    const $s = cheerio.load(listData.html);
+    const items = [];
+
+    $s('.server-item a[data-hash]').each((_, a) => {
+      const el = $s(a);
+      const hash = (el.attr('data-hash') || '').trim();
+      const name = el.text().trim();
+      if (hash && name) items.push({ name, hash });
+    });
+
+    if (items.length === 0) {
+      $s('select.mirror option').each((_, opt) => {
+        const el = $s(opt);
+        const hash = (el.attr('value') || '').trim();
+        const name = el.text().trim();
+        if (hash && name && !name.toLowerCase().includes('pilih server')) {
+          items.push({ name, hash });
+        }
+      });
+    }
+
+    if (items.length === 0) return [];
+
+    const resolved = await Promise.all(
+      items.map(async (item) => {
+        try {
+          const srcRes = await fetch(
+            `${origin}/api/theme/episode/source?get=${encodeURIComponent(item.hash)}`,
+            { headers, signal: AbortSignal.timeout(10000) }
+          );
+          if (!srcRes.ok) return null;
+          const srcData = await srcRes.json();
+          if (srcData && srcData.status && srcData.url) {
+            const cleanLink = extractCleanUrl(srcData.url);
+            if (cleanLink) return { name: item.name, link: cleanLink };
+          }
+        } catch (_) {}
+        return null;
+      })
+    );
+
+    const rawServers = [];
+    for (const s of resolved) {
+      if (s && !rawServers.some((x) => x.link === s.link)) {
+        rawServers.push(s);
+      }
+    }
+
+    return normalizeAndSortServers(rawServers);
+  } catch (_) {
+    return [];
+  }
+}
+
 async function fetchEpisodeUrlOnce(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -171,7 +257,10 @@ async function fetchEpisodeUrlOnce(url) {
       return null;
     }
 
-    const servers = parseServersFromHtml(html);
+    let servers = parseServersFromHtml(html);
+    if (servers.length === 0) {
+      servers = await fetchAjaxServersFromHtml(html, url);
+    }
     if (servers.length === 0) return null;
     return servers;
   } catch (_) {
