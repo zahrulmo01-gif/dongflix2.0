@@ -174,7 +174,7 @@ async function fetchEpisodeDirect(ep) {
 
 async function launchBrowser() {
   return await puppeteer.launch({
-    headless: false,
+    headless: 'new',
     protocolTimeout: 240000,
     args: [
       '--no-sandbox',
