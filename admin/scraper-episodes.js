@@ -110,9 +110,15 @@ function parseServersFromHtml(html) {
   const dailyServers = [];
   const otherServers = [];
 
+  const hasIndoOption = rawServers.some((s) => /\b(indo|indonesia)\b/i.test(s.name));
+
   for (const s of rawServers) {
     const l = s.link.toLowerCase();
     const n = s.name.toLowerCase();
+
+    if (hasIndoOption && /\b(eng|english)\b/i.test(n) && !/\b(indo|indonesia)\b/i.test(n)) {
+      continue;
+    }
 
     if (l.includes('ok.ru')) {
       okruServers.push({ name: 'OK.ru', link: s.link });
