@@ -1,23 +1,5 @@
 [
   {
-    "title": "The Legend of Sword Domain",
-    "slug": "the-legend-of-sword-domain",
-    "link": "https://anichin.moe/the-legend-of-sword-domain/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794204075/donghua_covers/the-legend-of-sword-domain.webp",
-    "type": "Donghua",
-    "status": "Completed",
-    "episode": "S5 Ep 144",
-    "released": "Tanggal  Nov 28, 2021",
-    "genres": [
-      "Action",
-      "Fantasy",
-      "Historical"
-    ],
-    "synopsis": "The Legend of Sword Domain – Di benua Domain Pedang Kuno, ada sepuluh Dewa Pedang dan Lima keluarga besar. Lu Yang, salah satu dari lima keluarga besar, keturunan keluarga Lu, membangunkan Dewa Pedang “Pedang Dewa Persik”. Pada saat krisis, untuk menghindari pengejaran dan pembunuhan, dia tidak menonjolkan diri. Dia berlatih keras untuk membalaskan dendam ibunya, mencari kebenaran, bertarung dan menengahi di antara kekuatan keluarga besar. Dan akhirnya mendominasi dunia dengan sepuluh pedang dan bercita-cita menuju Benua Domain Pedang",
-    "latest-episode": "S5 144",
-    "updated_at": "2026-12-28T01:01:04.545Z"
-  },
-  {
     "title": "Different World Medicine Store",
     "slug": "different-world-medicine-store",
     "link": "https://anichin.moe/different-world-medicine-store/",
@@ -34,7 +16,25 @@
     ],
     "synopsis": "Sun Jiayou, yang lahir dalam keluarga obat herbal, dipindahkan ke Benua Xuanyuan oleh Guru obat leluhur Cina-nya. Mengandalkan keterampilan herbal ajaib, menyembuhkan orang dan menyelamatkan orang, tetapi menyentuh kepentingan roh, ia terlibat dalam pusaran kekacauan para bangsawan , roh, dan kekaisaran kejam. Mari kita lihat bagaimana protagonis dapat menerobos hambatan dan merevitalisasi toko obat tradisional China dalam konfrontasi dengan beberapa pasukan top dengan bantuan keterampilan medis dan artefak.",
     "latest-episode": "46",
-    "updated_at": "2026-12-28T00:01:04.643Z"
+    "updated_at": "2026-12-28T01:31:05.987Z"
+  },
+  {
+    "title": "The Legend of Sword Domain",
+    "slug": "the-legend-of-sword-domain",
+    "link": "https://anichin.moe/the-legend-of-sword-domain/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794204075/donghua_covers/the-legend-of-sword-domain.webp",
+    "type": "Donghua",
+    "status": "Completed",
+    "episode": "S5 Ep 144",
+    "released": "Tanggal  Nov 28, 2021",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Historical"
+    ],
+    "synopsis": "The Legend of Sword Domain – Di benua Domain Pedang Kuno, ada sepuluh Dewa Pedang dan Lima keluarga besar. Lu Yang, salah satu dari lima keluarga besar, keturunan keluarga Lu, membangunkan Dewa Pedang “Pedang Dewa Persik”. Pada saat krisis, untuk menghindari pengejaran dan pembunuhan, dia tidak menonjolkan diri. Dia berlatih keras untuk membalaskan dendam ibunya, mencari kebenaran, bertarung dan menengahi di antara kekuatan keluarga besar. Dan akhirnya mendominasi dunia dengan sepuluh pedang dan bercita-cita menuju Benua Domain Pedang",
+    "latest-episode": "S5 144",
+    "updated_at": "2026-12-28T01:01:04.545Z"
   },
   {
     "title": "The Supreme Dantian",
