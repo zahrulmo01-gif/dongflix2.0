@@ -1,5 +1,25 @@
 [
   {
+    "title": "One Slash to the Heavens",
+    "slug": "one-slash-to-the-heavens",
+    "link": "https://anichin.moe/one-slash-to-the-heavens/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203641/donghua_covers/one-slash-to-the-heavens.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 24",
+    "released": "Tanggal  2026",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Historical",
+      "Martial Arts"
+    ],
+    "synopsis": "One Slash to the Heavens [一斩苍穹]Di saat-saat tergelap Alam Surgawi, pemuda cacat Gu An merebut kekuatan dewa kuno di tengah bahaya hidup dan mati.Dengan menggunakan energi spiritual tak terbatas dan pedang fana, ia menghancurkan para penjahat, membalas dendam yang mendalam, dan meruntuhkan langit.",
+    "latest-episode": "24",
+    "updated_at": "2026-12-28T05:31:14.546Z",
+    "banner": "https://image.tmdb.org/t/p/original/cU5PAnxXY9DWStsZ0HsFhq4SHWr.jpg"
+  },
+  {
     "title": "Against the Sky Supreme",
     "slug": "against-the-sky-supreme",
     "link": "https://anichin.moe/against-the-sky-supreme/",
@@ -636,26 +656,6 @@
     "latest-episode": "255",
     "updated_at": "2026-12-21T15:18:16.516Z",
     "banner": "https://image.tmdb.org/t/p/original/7zPM0NOAnBi5tuauGHp6fGT9pMu.jpg"
-  },
-  {
-    "title": "One Slash to the Heavens",
-    "slug": "one-slash-to-the-heavens",
-    "link": "https://anichin.moe/one-slash-to-the-heavens/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203641/donghua_covers/one-slash-to-the-heavens.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 23",
-    "released": "Tanggal  2026",
-    "genres": [
-      "Action",
-      "Fantasy",
-      "Historical",
-      "Martial Arts"
-    ],
-    "synopsis": "One Slash to the Heavens [一斩苍穹]Di saat-saat tergelap Alam Surgawi, pemuda cacat Gu An merebut kekuatan dewa kuno di tengah bahaya hidup dan mati.Dengan menggunakan energi spiritual tak terbatas dan pedang fana, ia menghancurkan para penjahat, membalas dendam yang mendalam, dan meruntuhkan langit.",
-    "latest-episode": "23",
-    "updated_at": "2026-12-21T06:09:38.643Z",
-    "banner": "https://image.tmdb.org/t/p/original/cU5PAnxXY9DWStsZ0HsFhq4SHWr.jpg"
   },
   {
     "title": "Jade Dynasty",
