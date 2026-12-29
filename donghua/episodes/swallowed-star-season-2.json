@@ -244,20 +244,11 @@
     ]
   },
   {
-    "episode": "39",
-    "title": "Swallowed Star Season 2 Episode 39 Subtitle Indonesia",
-    "link": "https://anichin.co/swallowed-star-season-2-episode-39-subtitle-indonesia/",
-    "date": "December 15, 2022",
-    "servers": [
-      {
-        "name": "OK.ru",
-        "link": "https://ok.ru/videoembed/4728284121778"
-      },
-      {
-        "name": "Dailymotion",
-        "link": "https://dongflix-dailymotion.zahrulmo01.workers.dev/?id=embed"
-      }
-    ]
+    "episode": "39 LIBUR!",
+    "title": "Swallowed Star Season 2 Episode 13 [39] Libur!",
+    "link": "https://anichin.co/swallowed-star-season-2-episode-13-39-libur/",
+    "date": "August 13, 2022",
+    "servers": []
   },
   {
     "episode": "38",
@@ -848,6 +839,54 @@
       {
         "name": "Fembed [Ads]",
         "link": "https://vanfem.com/v/5x7m1bdm35mpjj4"
+      }
+    ]
+  },
+  {
+    "episode": "02",
+    "title": "Swallowed Star Season 2 Episode 02 Subtitle Indonesia",
+    "link": "https://anichin.co/swallowed-star-season-2-episode-02-subtitle-indonesia/",
+    "date": "December 29, 2021",
+    "servers": [
+      {
+        "name": "OK.ru",
+        "link": "https://ok.ru/videoembed/3597904644786"
+      },
+      {
+        "name": "OK.ru",
+        "link": "https://racaty.my.id/embed/https://ok.ru/video/3597904644786"
+      },
+      {
+        "name": "Dailymotion",
+        "link": "https://dongflix-dailymotion.zahrulmo01.workers.dev/?id=embed"
+      },
+      {
+        "name": "Fembed [Ads]",
+        "link": "https://vanfem.com/v/mplk4u5j0meej5r"
+      }
+    ]
+  },
+  {
+    "episode": "01",
+    "title": "Swallowed Star Season 2 Episode 01 Subtitle Indonesia",
+    "link": "https://anichin.co/swallowed-star-season-2-episode-01-subtitle-indonesia/",
+    "date": "December 29, 2021",
+    "servers": [
+      {
+        "name": "OK.ru",
+        "link": "https://ok.ru/videoembed/3596718377650"
+      },
+      {
+        "name": "OK.ru",
+        "link": "https://racaty.my.id/embed/https://ok.ru/video/3596718377650"
+      },
+      {
+        "name": "Dailymotion",
+        "link": "https://dongflix-dailymotion.zahrulmo01.workers.dev/?id=embed"
+      },
+      {
+        "name": "Fembed [Ads]",
+        "link": "https://vanfem.com/v/68dl3u0nlknmeqx"
       }
     ]
   }
