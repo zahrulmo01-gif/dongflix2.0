@@ -459,6 +459,9 @@ if (epArg) {
   }
 }
 
+const urlArg = process.argv.find(arg => arg.startsWith('--url='));
+const directTargetUrl = (urlArg ? urlArg.slice('--url='.length) : (process.env.TARGET_URL || '')).trim();
+
 // Cek apakah halaman memiliki container episode
 function hasEpisodeContainer(html) {
   if (!html) return false;
@@ -471,6 +474,9 @@ function hasEpisodeContainer(html) {
 
 async function run() {
   console.log(`=== Memulai High-Speed Scrape Multi-Mirror: ${cleanSlug} (Workers: ${CONCURRENCY}) ===`);
+  if (directTargetUrl) {
+    console.log(`🔗 Prioritas URL langsung: ${directTargetUrl}`);
+  }
   if (targetFilterEpisodes && targetFilterEpisodes.length > 0) {
     const labelList = targetFilterEpisodes.map(f => f.hasSeason ? `S${f.season} ${f.num}` : String(f.num));
     console.log(`🎯 Mode Parsial Aktif: Memproses episode [${labelList.join(', ')}]`);
@@ -499,6 +505,12 @@ async function run() {
 
   // Susun semua target URL yang akan diuji dari semua mirror
   const testUrls = [];
+  if (directTargetUrl && /^https?:\/\//i.test(directTargetUrl)) {
+    try {
+      const parsedDirect = new URL(directTargetUrl);
+      testUrls.push({ domain: parsedDirect.origin, url: directTargetUrl });
+    } catch (_) {}
+  }
   for (const domain of MIRROR_DOMAINS) {
     testUrls.push({ domain, url: `${domain}/donghua/${cleanSlug}/` });
     testUrls.push({ domain, url: `${domain}/series/${cleanSlug}/` });

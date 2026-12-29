@@ -15,6 +15,12 @@ on:
           - 'update-all-details'
           - 'scrape-all-episodes'
           - 'sync-covers'
+          - 'scrape-url'
+      target_url:
+        description: 'Link halaman donghua (khusus untuk action scrape-url)'
+        required: false
+        default: ''
+        type: string
   repository_dispatch:
     types:
       - scrape-list
@@ -25,6 +31,7 @@ on:
       - scrape-episode
       - scrape-selected-donghua
       - sync-covers
+      - scrape-url
 
 permissions:
   contents: write
@@ -108,6 +115,13 @@ jobs:
       - name: Sync Covers to ImgBB
         if: ${{ github.event.action == 'sync-covers' || github.event.inputs.action_type == 'sync-covers' }}
         run: node admin/sync-covers-imgbb.js
+
+      # 9. Scrape Donghua Manual via Link (Tempel URL)
+      - name: Scrape Donghua Manual via URL
+        if: ${{ github.event.action == 'scrape-url' || github.event.inputs.action_type == 'scrape-url' }}
+        env:
+          TARGET_URL: ${{ github.event.client_payload.target_url || github.event.inputs.target_url }}
+        run: node admin/scrape-url.js
 
       # Final Safe Commit & Push
       - name: Push Perubahan Tersisa

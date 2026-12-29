@@ -7,7 +7,8 @@
     "scrape:catalog": "node admin/scraper.js",
     "scrape:sync": "node admin/scraper.js --mode=sync-order",
     "scrape:new": "node admin/scraper.js --mode=new-only",
-    "scrape:smart": "node admin/scrape-all-smart.js"
+    "scrape:smart": "node admin/scrape-all-smart.js",
+    "scrape:url": "node admin/scrape-url.js"
   },
   "dependencies": {
     "cheerio": "^1.0.0",
