@@ -1,5 +1,23 @@
 [
   {
+    "title": "Against the Gods",
+    "slug": "against-the-gods",
+    "link": "https://anichin.moe/against-the-gods/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203666/donghua_covers/against-the-gods.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 70",
+    "released": "Tanggal  Sep 23, 2023",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "synopsis": "Against the Gods – Memegang Mutiara Racun Surgawi, mewarisi darah dewa jahat, dan mengembangkan kekuatan untuk menentang surga. Akankah generasi dewa jahat mendominasi dunia?Season 2 (Nian Fan) tayang pada 16 april 2026",
+    "latest-episode": "70",
+    "updated_at": "2026-12-31T04:23:15.134Z",
+    "banner": "https://image.tmdb.org/t/p/original/fN6yIzyr1xQXaVSN27OhtNy6u5n.jpg"
+  },
+  {
     "title": "Three-Body Problem: Parallel Realms",
     "slug": "three-body-problem-parallel-realms",
     "link": "https://anichin.co/donghua/three-body-problem-parallel-realms/",
@@ -34,24 +52,6 @@
     "latest-episode": "28",
     "updated_at": "2026-12-31T04:01:00.919Z",
     "banner": "https://image.tmdb.org/t/p/original/fImqNRUlwVCxnLxlGoNmOdglSUe.jpg"
-  },
-  {
-    "title": "Against the Gods",
-    "slug": "against-the-gods",
-    "link": "https://anichin.moe/against-the-gods/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203666/donghua_covers/against-the-gods.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "S2 Ep 31",
-    "released": "Tanggal  Sep 23, 2023",
-    "genres": [
-      "Action",
-      "Fantasy"
-    ],
-    "synopsis": "Against the Gods – Memegang Mutiara Racun Surgawi, mewarisi darah dewa jahat, dan mengembangkan kekuatan untuk menentang surga. Akankah generasi dewa jahat mendominasi dunia?Season 2 (Nian Fan) tayang pada 16 april 2026",
-    "latest-episode": "S2 31",
-    "updated_at": "2026-12-31T02:01:12.379Z",
-    "banner": "https://image.tmdb.org/t/p/original/fN6yIzyr1xQXaVSN27OhtNy6u5n.jpg"
   },
   {
     "title": "Peak of True Martial Arts",
