@@ -1,5 +1,23 @@
 [
   {
+    "title": "Perfect World",
+    "slug": "perfect-world",
+    "link": "https://anichin.moe/perfect-world/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203685/donghua_covers/perfect-world.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 290",
+    "released": "Tanggal  Apr 23, 2021",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "synopsis": "Donghua “Perfect World” diadaptasi dari novel dengan judul yang sama. Dia dilahirkan untuk mengolah Tao, dan untuk malapetaka, dia berubah menjadi hujan ribuan darah, turun selama berabad-abad, dan mengalami waktu dan ruang yang tak terhitung jumlahnya, pemurnian bertahun-tahun, dia berbalik selamanya. Lihat bagaimana pahlawan Shi Hao yang sangat brilian sepanjang hidupnya, menciptakan legenda tanpa akhir.",
+    "latest-episode": "290",
+    "updated_at": "2026-12-31T13:31:06.681Z"
+  },
+  {
     "title": "Oriental Martial Academy",
     "slug": "oriental-martial-academy",
     "link": "https://anichin.moe/oriental-martial-academy/",
@@ -1170,24 +1188,6 @@
     "synopsis": "Wang Lin bertemu dengan musuh bebuyutan yang tanpa henti mengejarnya di Alam Abadi Petir. Dalam situasi hidup dan mati, dia melancarkan serangan balik yang menakjubkan, mengatasi rintangan dan akhirnya mencapai prestasi besar dengan membunuh seorang Immortal.",
     "latest-episode": "2",
     "updated_at": "2026-11-09T05:54:43.965Z"
-  },
-  {
-    "title": "Perfect World",
-    "slug": "perfect-world",
-    "link": "https://anichin.moe/perfect-world/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203685/donghua_covers/perfect-world.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 288",
-    "released": "Tanggal  Apr 23, 2021",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy"
-    ],
-    "synopsis": "Donghua “Perfect World” diadaptasi dari novel dengan judul yang sama. Dia dilahirkan untuk mengolah Tao, dan untuk malapetaka, dia berubah menjadi hujan ribuan darah, turun selama berabad-abad, dan mengalami waktu dan ruang yang tak terhitung jumlahnya, pemurnian bertahun-tahun, dia berbalik selamanya. Lihat bagaimana pahlawan Shi Hao yang sangat brilian sepanjang hidupnya, menciptakan legenda tanpa akhir.",
-    "latest-episode": "288",
-    "updated_at": "2026-11-09T05:54:46.409Z"
   },
   {
     "title": "Crowned In A Hundred Days",
