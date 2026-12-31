@@ -1,5 +1,25 @@
 [
   {
+    "title": "Oriental Martial Academy",
+    "slug": "oriental-martial-academy",
+    "link": "https://anichin.moe/oriental-martial-academy/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203668/donghua_covers/oriental-martial-academy.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 25",
+    "released": "Tanggal  Jul 16, 2026",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Super Power",
+      "Urban Fantasy"
+    ],
+    "synopsis": "Oriental Martial Academy – 东大高武学院Qin Yu, seorang yatim piatu, diterima secara khusus di akademi kultivasi terkemuka, Akademi Bela Diri Dongda.Di balik ketenangan kota, ancaman iblis diam-diam mulai mendekat. Qin Yu bertekad untuk memimpin rekan-rekan sesama murid dalam melawan serbuan iblis tersebut.",
+    "latest-episode": "25",
+    "updated_at": "2026-12-31T09:01:13.692Z",
+    "banner": "https://image.tmdb.org/t/p/original/tlbMu9zjqeNfkm7TdCdE2Hnh871.jpg"
+  },
+  {
     "title": "The Guardian of Daxia",
     "slug": "the-guardian-of-daxia",
     "link": "https://anichin.moe/the-guardian-of-daxia/",
@@ -651,26 +671,6 @@
     "latest-episode": "109",
     "updated_at": "2026-12-25T06:18:57.193Z",
     "banner": "https://image.tmdb.org/t/p/original/hBRlScsbAaS4FPNl9Kb42g2GiM1.jpg"
-  },
-  {
-    "title": "Oriental Martial Academy",
-    "slug": "oriental-martial-academy",
-    "link": "https://anichin.moe/oriental-martial-academy/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203668/donghua_covers/oriental-martial-academy.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 24",
-    "released": "Tanggal  Jul 16, 2026",
-    "genres": [
-      "Action",
-      "Fantasy",
-      "Super Power",
-      "Urban Fantasy"
-    ],
-    "synopsis": "Oriental Martial Academy – 东大高武学院Qin Yu, seorang yatim piatu, diterima secara khusus di akademi kultivasi terkemuka, Akademi Bela Diri Dongda.Di balik ketenangan kota, ancaman iblis diam-diam mulai mendekat. Qin Yu bertekad untuk memimpin rekan-rekan sesama murid dalam melawan serbuan iblis tersebut.",
-    "latest-episode": "24",
-    "updated_at": "2026-12-24T08:58:44.585Z",
-    "banner": "https://image.tmdb.org/t/p/original/tlbMu9zjqeNfkm7TdCdE2Hnh871.jpg"
   },
   {
     "title": "God of War Alliance",
