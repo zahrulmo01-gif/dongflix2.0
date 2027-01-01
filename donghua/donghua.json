@@ -1,5 +1,25 @@
 [
   {
+    "title": "The First Order",
+    "slug": "the-first-order",
+    "link": "https://anichin.moe/the-first-order/",
+    "cover": "https://image.tmdb.org/t/p/original/9iiQT9g7FhPUVcSgUV9xR2ccLI7.jpg",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "S2 Ep 4",
+    "released": "Tanggal  Jul 19, 2023",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Sci-fi"
+    ],
+    "synopsis": "The First Order – Era baru dimulai di dunia yang hancur akibat musim dingin nuklir. Manusia tidak lagi memegang kendali atas dunia, dan krisis muncul satu demi satu. Ketika umat manusia mencoba membangun kembali tatanan, Protagonis Ren Xiaosu melangkah maju dengan energi positifnya, dan dalam prosesnya mengubah dunia.",
+    "latest-episode": "S2 4",
+    "updated_at": "2027-01-01T19:30:54.130Z",
+    "banner": "https://image.tmdb.org/t/p/original/xdksCF6rp2llShMPObzWxoXaapE.jpg"
+  },
+  {
     "title": "Surviving The Apocalypse",
     "slug": "surviving-the-apocalypse",
     "link": "https://anichin.co/donghua/surviving-the-apocalypse/",
@@ -610,26 +630,6 @@
     "synopsis": "The Success Of Empyrean Xuan Emperor – Wang Fan, yang memiliki Teknik Bela Diri Sembilan Surga Kaisar Xuan, pada awalnya hanyalah murid dari Akademi Haung Jin. Untuk membalaskan dendam kakaknya, dia mengenakan topeng Raja Harimau Perak. Sejak saat itu, ada satu lagi Raja Harimau Perak yang mengancam dunia! NamakuWang Fan, raja raja, Fan biasa. Kenakan topengnya, aku adalah Raja Harimau Perak. Lepaskan topengnya, saya adalah Wang Fan biasa. Wang dari kata raja Sejati, Fan dari kata biasa. Jika melepaskan topeng, aku hanyalah Wang Fan biasa",
     "latest-episode": "S5 248",
     "updated_at": "2026-12-26T10:01:04.193Z"
-  },
-  {
-    "title": "The First Order",
-    "slug": "the-first-order",
-    "link": "https://anichin.moe/the-first-order/",
-    "cover": "https://image.tmdb.org/t/p/original/9iiQT9g7FhPUVcSgUV9xR2ccLI7.jpg",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep S2 3",
-    "released": "Tanggal  Jul 19, 2023",
-    "genres": [
-      "Action",
-      "Adventure",
-      "Fantasy",
-      "Sci-fi"
-    ],
-    "synopsis": "The First Order – Era baru dimulai di dunia yang hancur akibat musim dingin nuklir. Manusia tidak lagi memegang kendali atas dunia, dan krisis muncul satu demi satu. Ketika umat manusia mencoba membangun kembali tatanan, Protagonis Ren Xiaosu melangkah maju dengan energi positifnya, dan dalam prosesnya mengubah dunia.",
-    "latest-episode": "S2 3",
-    "updated_at": "2026-12-26T09:47:31.070Z",
-    "banner": "https://image.tmdb.org/t/p/original/xdksCF6rp2llShMPObzWxoXaapE.jpg"
   },
   {
     "title": "A Record of A Mortal’s Journey to Immortality",
