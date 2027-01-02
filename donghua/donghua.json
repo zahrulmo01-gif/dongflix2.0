@@ -1,5 +1,26 @@
 [
   {
+    "title": "Beyond Time’s Gaze",
+    "slug": "beyond-times-gaze",
+    "link": "https://anichin.moe/beyond-times-gaze/",
+    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203651/donghua_covers/beyond-times-gaze.webp",
+    "type": "Donghua",
+    "status": "Ongoing",
+    "episode": "Ep 55",
+    "released": "Tanggal  Dec 28, 2025",
+    "genres": [
+      "Action",
+      "Cultivation",
+      "Fantasy",
+      "Martial Arts",
+      "Supernatural"
+    ],
+    "synopsis": "Dunia adalah tempat sementara bagi semua makhluk hidup dan waktu tetap berlalu. Kekejaman dunia membuka mata yang penuh ketakutan, hal yang dilihat juga menjadi kabur dan berubah menjadi tempat terlarang yang abadi. Dalam kehancuran dunia, hukum karma menyertai, hidup kembali setelah kematian.",
+    "latest-episode": "55",
+    "updated_at": "2027-01-02T04:30:53.819Z",
+    "banner": "https://image.tmdb.org/t/p/original/hwEFJxYm4jYzzG2mMt37FBEZ96M.jpg"
+  },
+  {
     "title": "Surviving The Apocalypse",
     "slug": "surviving-the-apocalypse",
     "link": "https://anichin.co/donghua/surviving-the-apocalypse/",
@@ -669,27 +690,6 @@
     "latest-episode": "206",
     "updated_at": "2026-12-27T03:53:26.261Z",
     "banner": "https://image.tmdb.org/t/p/original/8NIvQY34tNPc4txNeym2zEYk9ek.jpg"
-  },
-  {
-    "title": "Beyond Time’s Gaze",
-    "slug": "beyond-times-gaze",
-    "link": "https://anichin.moe/beyond-times-gaze/",
-    "cover": "https://res.cloudinary.com/pqyvpk17/image/upload/v1794203651/donghua_covers/beyond-times-gaze.webp",
-    "type": "Donghua",
-    "status": "Ongoing",
-    "episode": "Ep 54",
-    "released": "Tanggal  Dec 28, 2025",
-    "genres": [
-      "Action",
-      "Cultivation",
-      "Fantasy",
-      "Martial Arts",
-      "Supernatural"
-    ],
-    "synopsis": "Dunia adalah tempat sementara bagi semua makhluk hidup dan waktu tetap berlalu. Kekejaman dunia membuka mata yang penuh ketakutan, hal yang dilihat juga menjadi kabur dan berubah menjadi tempat terlarang yang abadi. Dalam kehancuran dunia, hukum karma menyertai, hidup kembali setelah kematian.",
-    "latest-episode": "54",
-    "updated_at": "2026-12-26T03:31:09.995Z",
-    "banner": "https://image.tmdb.org/t/p/original/hwEFJxYm4jYzzG2mMt37FBEZ96M.jpg"
   },
   {
     "title": "God of War Alliance",
